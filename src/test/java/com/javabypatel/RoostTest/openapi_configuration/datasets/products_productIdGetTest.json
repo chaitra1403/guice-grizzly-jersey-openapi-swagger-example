@@ -1,0 +1,40 @@
+[
+  {
+    "productId": "prod_12345",
+    "expected_statusCode": 200,
+    "scenario": "Test a valid request with proper path parameter"
+  },
+  {
+    "productId": "",
+    "expected_statusCode": 404,
+    "scenario": "Test a request with missing path parameter"
+  },
+  {
+    "productId": "invalid_id",
+    "expected_statusCode": 404,
+    "scenario": "Test a request with invalid product ID"
+  },
+  {
+    "expected_statusCode": 401,
+    "scenario": "Test a request without authentication"
+  },
+  {
+    "expected_statusCode": 403,
+    "scenario": "Test a request with invalid authentication"
+  },
+  {
+    "productId": "",
+    "expected_statusCode": 404,
+    "scenario": "Test a request with empty product ID"
+  },
+  {
+    "productId": null,
+    "expected_statusCode": 404,
+    "scenario": "Test a request with null product ID"
+  },
+  {
+    "productId": 12345,
+    "expected_statusCode": 400,
+    "scenario": "Test a request with invalid product ID type"
+  }
+]

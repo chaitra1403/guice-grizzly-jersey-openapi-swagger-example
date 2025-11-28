@@ -1,0 +1,46 @@
+[
+  {
+    "page": 1,
+    "size": 20,
+    "expected_statusCode": 200,
+    "scenario": "Test a valid request with proper query params"
+  },
+  {
+    "page": 2,
+    "size": 50,
+    "expected_statusCode": 200,
+    "scenario": "Test a valid request with different page and size params"
+  },
+  {
+    "q": "wireless mouse",
+    "expected_statusCode": 200,
+    "scenario": "Test searching products by providing a valid query param"
+  },
+  {
+    "page": 0,
+    "size": 20,
+    "expected_statusCode": 400,
+    "scenario": "Test request with invalid page query param"
+  },
+  {
+    "page": 1,
+    "size": 0,
+    "expected_statusCode": 400,
+    "scenario": "Test request with invalid size query param"
+  },
+  {
+    "page": 1,
+    "size": 101,
+    "expected_statusCode": 400,
+    "scenario": "Test request with size param exceeding the maximum allowed value"
+  },
+  {
+    "expected_statusCode": 401,
+    "scenario": "Test request without providing any authentication token"
+  },
+  {
+    "bearer": "invalid-token",
+    "expected_statusCode": 401,
+    "scenario": "Test request with an invalid authentication token"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "orderId": "order_12345",
+    "expected_statusCode": 200,
+    "scenario": "Test a valid request with correct orderId path param"
+  },
+  {
+    "orderId": "non-existent-order",
+    "expected_statusCode": 404,
+    "scenario": "Test a request with non-existent orderId"
+  },
+  {
+    "expected_statusCode": 400,
+    "scenario": "Test a request with missing orderId path param"
+  },
+  {
+    "orderId": 12345,
+    "expected_statusCode": 400,
+    "scenario": "Test a request with invalid orderId path param (non-string)"
+  },
+  {
+    "orderId": "order_12345",
+    "expected_statusCode": 403,
+    "scenario": "Test a request without auth token"
+  },
+  {
+    "orderId": "order_12345",
+    "bearer": "invalid_token",
+    "expected_statusCode": 403,
+    "scenario": "Test a request with invalid auth token"
+  }
+]

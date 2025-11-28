@@ -1,0 +1,128 @@
+[
+  {
+    "items": [
+      {
+        "productId": "prod_12345",
+        "quantity": 2,
+        "unitPrice": 9.99
+      },
+      {
+        "productId": "prod_67890",
+        "quantity": 1,
+        "unitPrice": 19.99
+      }
+    ],
+    "shippingAddress": {
+      "line1": "123 Main St",
+      "city": "Anytown",
+      "state": "CA",
+      "postalCode": "12345",
+      "country": "USA"
+    },
+    "notes": "Please ship as soon as possible",
+    "expected_statusCode": 201,
+    "scenario": "Test creating an order with a valid request body"
+  },
+  {
+    "items": [
+      {
+        "productId": "prod_12345",
+        "quantity": 0,
+        "unitPrice": 9.99
+      }
+    ],
+    "shippingAddress": {
+      "line1": "123 Main St",
+      "city": "Anytown",
+      "state": "CA",
+      "postalCode": "12345",
+      "country": "USA"
+    },
+    "expected_statusCode": 400,
+    "scenario": "Test creating an order with an invalid item quantity (less than minimum)"
+  },
+  {
+    "items": [],
+    "shippingAddress": {
+      "line1": "123 Main St",
+      "city": "Anytown",
+      "state": "CA",
+      "postalCode": "12345",
+      "country": "USA"
+    },
+    "expected_statusCode": 400,
+    "scenario": "Test creating an order with an empty list of items"
+  },
+  {
+    "items": [
+      {
+        "productId": "invalid_product",
+        "quantity": 1,
+        "unitPrice": 9.99
+      }
+    ],
+    "shippingAddress": {
+      "line1": "123 Main St",
+      "city": "Anytown",
+      "state": "CA",
+      "postalCode": "12345",
+      "country": "USA"
+    },
+    "expected_statusCode": 400,
+    "scenario": "Test creating an order with an invalid product ID for an item"
+  },
+  {
+    "items": [
+      {
+        "productId": "prod_12345",
+        "quantity": 1,
+        "unitPrice": 9.99
+      }
+    ],
+    "shippingAddress": {
+      "line1": "",
+      "city": "Anytown",
+      "state": "CA",
+      "postalCode": "12345",
+      "country": "USA"
+    },
+    "expected_statusCode": 400,
+    "scenario": "Test creating an order with an invalid shipping address (missing required field)"
+  },
+  {
+    "items": [
+      {
+        "productId": "prod_12345",
+        "quantity": 1,
+        "unitPrice": 9.99
+      }
+    ],
+    "shippingAddress": {
+      "line1": "123 Main St",
+      "city": "Anytown",
+      "state": "CA",
+      "postalCode": "12345",
+      "country": "USA"
+    },
+    "expected_statusCode": 401,
+    "scenario": "Test creating an order without providing the required authentication token"
+  },
+  {
+    "items": [
+      {
+        "productId": "prod_12345",
+        "quantity": 1,
+        "unitPrice": 9.99
+      }
+    ],
+    "shippingAddress": {
+      "line1": "123 Main St",
+      "city": "Anytown",
+      "state": "CA",
+      "postalCode": "12345",
+      "country": "USA"
+    },
+    "expected_statusCode": 401,
+    "scenario": "Test creating an order with an invalid authentication token"
+  }
+]

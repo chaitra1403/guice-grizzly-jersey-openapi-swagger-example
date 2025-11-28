@@ -1,0 +1,53 @@
+[
+  {
+    "username": "jdoe",
+    "email": "jdoe@example.com",
+    "password": "P@ssw0rd!",
+    "expected_statusCode": 201,
+    "scenario": "Test a valid user creation with all required fields"
+  },
+  {
+    "username": "testuser",
+    "password": "P@ssw0rd!",
+    "expected_statusCode": 400,
+    "scenario": "Test user creation with a missing required field (email)"
+  },
+  {
+    "username": "jdoe",
+    "email": "invalidEmail",
+    "password": "P@ssw0rd!",
+    "expected_statusCode": 400,
+    "scenario": "Test user creation with an invalid email format"
+  },
+  {
+    "username": "jdoe",
+    "email": "jdoe@example.com",
+    "password": "P@ssw0rd!",
+    "expected_statusCode": 401,
+    "scenario": "Test user creation without providing an auth token"
+  },
+  {
+    "username": "jdoe",
+    "email": "jdoe@example.com", 
+    "password": "P@ssw0rd!",
+    "expected_statusCode": 401,
+    "scenario": "Test user creation with an invalid auth token"
+  },
+  {
+    "username": "jdoe",
+    "email": "jdoe@example.com",
+    "password": "P@ssw0rd!",
+    "extraField": "value",
+    "expected_statusCode": 201,
+    "scenario": "Test user creation with extra fields in the request body"
+  },
+  {
+    "username": "jdoe",
+    "email": "jdoe@example.com",
+    "password": "P@ssw0rd!",
+    "firstName": null,
+    "lastName": null,
+    "expected_statusCode": 201,
+    "scenario": "Test user creation with null values for some fields"
+  }
+]

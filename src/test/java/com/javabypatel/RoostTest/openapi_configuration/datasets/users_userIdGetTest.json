@@ -1,0 +1,36 @@
+[
+  {
+    "userId": "user_12345",
+    "expected_statusCode": 200,
+    "scenario": "Test a valid request with correct userId path param"
+  },
+  {
+    "userId": "",
+    "expected_statusCode": 404,
+    "scenario": "Test a request with missing userId path param"
+  },
+  {
+    "userId": "abc123",
+    "expected_statusCode": 404,
+    "scenario": "Test a request with invalid userId path param"
+  },
+  {
+    "expected_statusCode": 401,
+    "scenario": "Test a request without auth token"
+  },
+  {
+    "userId": "user_12345",
+    "expected_statusCode": 401,
+    "scenario": "Test a request with invalid auth token"
+  },
+  {
+    "userId": "user_12345",
+    "expected_statusCode": 401,
+    "scenario": "Test a request with expired auth token"
+  },
+  {
+    "userId": "user_54321",
+    "expected_statusCode": 404,
+    "scenario": "Test a request for a non-existent userId"
+  }
+]

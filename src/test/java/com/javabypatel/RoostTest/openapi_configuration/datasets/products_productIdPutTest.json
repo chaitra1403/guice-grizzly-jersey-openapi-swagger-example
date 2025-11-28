@@ -1,0 +1,82 @@
+[
+  {
+    "productId": "prod_12345",
+    "name": "Wireless Mouse",
+    "description": "High-precision wireless mouse with adjustable DPI",
+    "price": 29.99,
+    "currency": "USD",
+    "available": true,
+    "expected_statusCode": 200,
+    "scenario": "Test a valid request with proper product id and payload"
+  },
+  {
+    "productId": "",
+    "name": "Wireless Mouse",
+    "description": "High-precision wireless mouse with adjustable DPI",
+    "price": 29.99,
+    "currency": "USD",
+    "available": true,
+    "expected_statusCode": 404,
+    "scenario": "Test update product request with missing product id"
+  },
+  {
+    "productId": "invalid_id",
+    "name": "Wireless Mouse",
+    "description": "High-precision wireless mouse with adjustable DPI",
+    "price": 29.99,
+    "currency": "USD",
+    "available": true,
+    "expected_statusCode": 404,
+    "scenario": "Test update product request with invalid product id"
+  },
+  {
+    "productId": "prod_12345",
+    "name": "",
+    "description": "",
+    "price": 29.99,
+    "currency": "USD",
+    "available": true,
+    "expected_statusCode": 200,
+    "scenario": "Test update product request with empty fields in payload"
+  },
+  {
+    "productId": "prod_12345",
+    "name": "Wireless Mouse",
+    "description": "High-precision wireless mouse with adjustable DPI",
+    "price": "invalid_price",
+    "currency": "USD",
+    "available": true,
+    "expected_statusCode": 400,
+    "scenario": "Test update product request with invalid price format"
+  },
+  {
+    "productId": "prod_12345",
+    "name": "Wireless Mouse",
+    "description": "High-precision wireless mouse with adjustable DPI",
+    "price": 29.99,
+    "currency": "USD",
+    "available": true,
+    "expected_statusCode": 401,
+    "scenario": "Test update product request without authentication token"
+  },
+  {
+    "productId": "prod_12345",
+    "name": "Wireless Mouse",
+    "description": "High-precision wireless mouse with adjustable DPI",
+    "price": 29.99,
+    "currency": "USD",
+    "available": true,
+    "expected_statusCode": 401,
+    "scenario": "Test update product request with invalid authentication token"
+  },
+  {
+    "productId": "prod_12345",
+    "name": "Wireless Mouse",
+    "description": "High-precision wireless mouse with adjustable DPI",
+    "price": 29.99,
+    "currency": "USD",
+    "available": true,
+    "expected_statusCode": 400,
+    "scenario": "Test update product request with malformed JSON payload"
+  }
+]
