@@ -1,0 +1,26 @@
+[
+  {
+    "userId": "abc123",
+    "expected_statusCode": 204,
+    "scenario": "Test a valid request for deleting an existing user"
+  },
+  {
+    "userId": "non-existent-user",
+    "expected_statusCode": 404,
+    "scenario": "Test deleting a user that does not exist"
+  },
+  {
+    "expected_statusCode": 401,
+    "scenario": "Test deleting a user without providing an auth token"
+  },
+  {
+    "userId": "abc123",
+    "bearer": "invalid-token",
+    "expected_statusCode": 403,
+    "scenario": "Test deleting a user with an invalid auth token"
+  },
+  {
+    "expected_statusCode": 400,
+    "scenario": "Test deleting a user without providing the required userId path parameter"
+  }
+]

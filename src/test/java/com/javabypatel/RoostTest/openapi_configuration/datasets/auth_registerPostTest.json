@@ -1,0 +1,44 @@
+[
+  {
+    "username": "jdoe",
+    "email": "jdoe@example.com",
+    "password": "P@ssw0rd!",
+    "expected_statusCode": 201,
+    "scenario": "Test a valid register request with all required parameters"
+  },
+  {
+    "username": "jo",
+    "email": "jdoe@example.com",
+    "password": "P@ssw0rd!",
+    "expected_statusCode": 400,
+    "scenario": "Test register request with invalid username (too short)"
+  },
+  {
+    "username": "jdoe",
+    "email": "invalid_email",
+    "password": "P@ssw0rd!",
+    "expected_statusCode": 400,
+    "scenario": "Test register request with invalid email format"
+  },
+  {
+    "username": "jdoe",
+    "email": "jdoe@example.com",
+    "password": "",
+    "expected_statusCode": 400,
+    "scenario": "Test register request with missing required password field"
+  },
+  {
+    "username": "existinguser",
+    "email": "jdoe@example.com",
+    "password": "P@ssw0rd!",
+    "expected_statusCode": 400,
+    "scenario": "Test register request with existing username"
+  },
+  {
+    "username": "jdoe",
+    "email": "existingemail@example.com",
+    "password": "P@ssw0rd!",
+    "expected_statusCode": 400,
+    "scenario": "Test register request with existing email"
+  }
+]

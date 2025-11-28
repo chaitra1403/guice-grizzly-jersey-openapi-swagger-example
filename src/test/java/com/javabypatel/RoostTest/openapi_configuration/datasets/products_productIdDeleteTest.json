@@ -1,0 +1,31 @@
+[
+  {
+    "productId": "abcd1234",
+    "expected_statusCode": 204,
+    "scenario": "Test a valid request to delete an existing product"
+  },
+  {
+    "productId": "non-existent-id",
+    "expected_statusCode": 404,
+    "scenario": "Test a request to delete a non-existent product"
+  },
+  {
+    "expected_statusCode": 404,
+    "scenario": "Test a request to delete a product without providing the product ID"
+  },
+  {
+    "productId": 12345,
+    "expected_statusCode": 404,
+    "scenario": "Test a request to delete a product with an invalid product ID type"
+  },
+  {
+    "productId": "valid-id",
+    "expected_statusCode": 401,
+    "scenario": "Test a request to delete a product without providing the authentication token"
+  },
+  {
+    "productId": "valid-id",
+    "expected_statusCode": 401,
+    "scenario": "Test a request to delete a product with an invalid authentication token"
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "userId": "user_12345",
+    "username": "jdoe",
+    "email": "jdoe@example.com",
+    "firstName": "John",
+    "lastName": "Doe",
+    "expected_statusCode": 200,
+    "scenario": "Test a valid request with proper path and query params"
+  },
+  {
+    "userId": "",
+    "username": "jdoe",
+    "email": "jdoe@example.com",
+    "firstName": "John",
+    "lastName": "Doe",
+    "expected_statusCode": 400,
+    "scenario": "Test request with missing path param"
+  },
+  {
+    "userId": "invalid_user",
+    "username": "jdoe",
+    "email": "jdoe@example.com",
+    "firstName": "John",
+    "lastName": "Doe",
+    "expected_statusCode": 404,
+    "scenario": "Test request with invalid path param"
+  },
+  {
+    "userId": "user_12345",
+    "username": "jdoe",
+    "email": "jdoe.example.com",
+    "firstName": "John",
+    "lastName": "Doe",
+    "expected_statusCode": 400,
+    "scenario": "Test request with invalid email format"
+  },
+  {
+    "userId": "user_12345",
+    "username": "jdoe",
+    "email": "jdoe@example.com",
+    "firstName": "",
+    "lastName": "Doe",
+    "expected_statusCode": 400,
+    "scenario": "Test request with empty firstName"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Wireless Mouse",
+    "description": "High-precision wireless mouse",
+    "price": 29.99,
+    "currency": "USD",
+    "available": true,
+    "expected_statusCode": 201,
+    "scenario": "Test creating a product with valid input data"
+  },
+  {
+    "name": "",
+    "price": 29.99,
+    "expected_statusCode": 400,
+    "scenario": "Test creating a product with a required field (name) missing"
+  },
+  {
+    "name": "Wireless Mouse",
+    "price": "invalid",
+    "expected_statusCode": 400,
+    "scenario": "Test creating a product with an invalid price format"
+  },
+  {
+    "name": "Wireless Mouse",
+    "description": "High-precision wireless mouse",
+    "price": 29.99,
+    "currency": "USD",
+    "available": true,
+    "expected_statusCode": 401,
+    "scenario": "Test creating a product without an authentication token"
+  },
+  {
+    "name": "Wireless Mouse",
+    "description": "High-precision wireless mouse",
+    "price": 29.99,
+    "currency": "USD",
+    "available": true,
+    "expected_statusCode": 401,
+    "scenario": "Test creating a product with an invalid authentication token"
+  },
+  {
+    "expected_statusCode": 400,
+    "scenario": "Test creating a product with an empty request body"
+  },
+  {
+    "name": "Wireless Mouse",
+    "description": "High-precision wireless mouse",
+    "price": 29.99,
+    "currency": "USD",
+    "available": true,
+    "expected_statusCode": 400,
+    "scenario": "Test creating a product with a malformed JSON request body"
+  }
+]

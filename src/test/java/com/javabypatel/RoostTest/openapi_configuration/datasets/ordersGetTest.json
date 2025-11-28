@@ -1,0 +1,41 @@
+[
+  {
+    "page": 1,
+    "size": 20,
+    "expected_statusCode": 200,
+    "scenario": "Test a valid request with proper page and size query params"
+  },
+  {
+    "page": -1,
+    "size": 20,
+    "expected_statusCode": 400,
+    "scenario": "Test request with invalid page query param"
+  },
+  {
+    "page": 1,
+    "size": 0,
+    "expected_statusCode": 400,
+    "scenario": "Test request with invalid size query param"
+  },
+  {
+    "expected_statusCode": 401,
+    "scenario": "Test request without auth token"
+  },
+  {
+    "bearer": "invalid_token",
+    "expected_statusCode": 401,
+    "scenario": "Test request with invalid auth token"
+  },
+  {
+    "page": -1,
+    "size": -10,
+    "expected_statusCode": 400,
+    "scenario": "Test request with negative page and size values"
+  },
+  {
+    "page": 100,
+    "size": 101,
+    "expected_statusCode": 400,
+    "scenario": "Test request with page and size exceeding max allowed"
+  }
+]

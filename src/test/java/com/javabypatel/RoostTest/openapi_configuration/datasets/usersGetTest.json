@@ -1,0 +1,40 @@
+[
+  {
+    "page": 2,
+    "size": 50,
+    "expected_statusCode": 200,
+    "scenario": "Test a valid request with correct page and size query params"
+  },
+  {
+    "page": 0,
+    "size": 50,
+    "expected_statusCode": 400,
+    "scenario": "Test a request with invalid page param"
+  },
+  {
+    "page": 2,
+    "size": 101,
+    "expected_statusCode": 400,
+    "scenario": "Test a request with invalid size param"
+  },
+  {
+    "size": 50,
+    "expected_statusCode": 400,
+    "scenario": "Test a request with missing page param"
+  },
+  {
+    "page": 2,
+    "expected_statusCode": 400,
+    "scenario": "Test a request with missing size param"
+  },
+  {
+    "expected_statusCode": 401,
+    "scenario": "Test a request with missing auth token"
+  },
+  {
+    "page": 2,
+    "size": 50,
+    "expected_statusCode": 401,
+    "scenario": "Test a request with invalid auth token"
+  }
+]
